@@ -7,12 +7,14 @@ from lasuite.oidc_login.urls import urlpatterns as oidc_urls
 from rest_framework.routers import DefaultRouter
 
 from core.api import viewsets
+from core.api.api_tokens import APITokenViewSet
 
 # - Main endpoints
 router = DefaultRouter()
 router.register("templates", viewsets.TemplateViewSet, basename="templates")
 router.register("documents", viewsets.DocumentViewSet, basename="documents")
 router.register("users", viewsets.UserViewSet, basename="users")
+router.register("api-tokens", APITokenViewSet, basename="api_tokens")
 
 # - Routes nested under a document
 document_related_router = DefaultRouter()
@@ -62,4 +64,5 @@ urlpatterns = [
         ),
     ),
     path(f"api/{settings.API_VERSION}/config/", viewsets.ConfigView.as_view()),
+    path(f"api/{settings.API_VERSION}/convert/", viewsets.ConvertView.as_view()),
 ]

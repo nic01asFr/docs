@@ -1,4 +1,5 @@
 import { Button } from '@openfun/cunningham-react';
+import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { css } from 'styled-components';
 
@@ -29,13 +30,25 @@ export const ButtonLogin = () => {
 
   return (
     <Box
+      $direction="row"
+      $gap="0.5rem"
       $css={css`
-        .--docs--button-logout:focus-visible {
+        .--docs--button-logout:focus-visible,
+        .--docs--button-profile:focus-visible {
           box-shadow: 0 0 0 2px ${colorsTokens['primary-400']} !important;
           border-radius: 4px;
         }
       `}
     >
+      <Link href="/profile">
+        <Button
+          color="secondary"
+          aria-label={t('Profile')}
+          className="--docs--button-profile"
+        >
+          {t('Profile')}
+        </Button>
+      </Link>
       <Button
         onClick={gotoLogout}
         color="primary-text"
