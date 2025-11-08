@@ -78,3 +78,19 @@ db.sqlite3
 
 # Cursor rules
 .cursorrules
+
+# Production environment files (contain secrets)
+.env
+.env.production.example
+env.d/production/
+docker-compose.prod.yml
+docker-compose.prod.tmp.yml
+setup-production.sh
+docs-credentials-*.txt
+docker/auth/realm-production.json
+
+# SSH keys
+id_rsa
+id_rsa.pub
+*.pem
+*.key
