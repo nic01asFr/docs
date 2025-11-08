@@ -2236,3 +2236,57 @@ class ConfigView(drf.views.APIView):
             )
 
         return theme_customization
+
+
+class ConvertView(drf.views.APIView):
+    """
+    API endpoint to convert markdown to Yjs format.
+
+    POST /api/v1.0/convert/
+    Body: {"markdown": "# Title\\n\\nContent"}
+    Returns: {"content": "base64_yjs_content"}
+    """
+
+    permission_classes = [drf.permissions.IsAuthenticated]
+
+    def post(self, request):
+        """Convert markdown to Yjs base64 format."""
+        markdown = request.data.get("markdown", "")
+
+        if not markdown:
+            return drf_response.Response(
+                {"error": "Missing markdown field"}, status=status.HTTP_400_BAD_REQUEST
+            )
+
+        try:
+            # Call y-provider conversion service
+            converter = YdocConverter()
+            yjs_base64 = converter.convert(
+                markdown, content_type="text/markdown", accept="application/vnd.yjs.doc"
+            )
+
+            return drf_response.Response(
+                {"content": yjs_base64}, status=status.HTTP_200_OK
+            )
+
+        except YProviderValidationError as e:
+            return drf_response.Response(
+                {"error": "Validation error", "details": str(e)},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        except YProviderServiceUnavailableError as e:
+            logger = logging.getLogger(__name__)
+            logger.error("Y-provider conversion failed: %s", e)
+            return drf_response.Response(
+                {"error": "Y-provider conversion service unavailable"},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+
+        except Exception as e:  # pylint: disable=broad-except
+            logger = logging.getLogger(__name__)
+            logger.error("Unexpected error during conversion: %s", e)
+            return drf_response.Response(
+                {"error": "Conversion error", "details": str(e)},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
