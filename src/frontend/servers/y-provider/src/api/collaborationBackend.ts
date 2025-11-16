@@ -62,6 +62,9 @@ async function fetch<T>(
         cookie: requestHeaders['cookie'],
         origin: requestHeaders['origin'],
       },
+      timeout: 5000,
+      maxRedirects: 5,
+      validateStatus: (status) => status >= 200 && status < 400,
     },
   );
 
