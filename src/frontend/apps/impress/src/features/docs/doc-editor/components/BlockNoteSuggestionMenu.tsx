@@ -18,6 +18,7 @@ import {
 
 import {
   getCalloutReactSlashMenuItems,
+  getGristWidgetReactSlashMenuItems,
   getPdfReactSlashMenuItems,
 } from './custom-blocks';
 import { useGetInterlinkingMenuItems } from './custom-inline-content';
@@ -49,6 +50,7 @@ export const BlockNoteSuggestionMenu = () => {
       getMultiColumnSlashMenuItems?.(editor) || [],
       getPdfReactSlashMenuItems(editor, t, fileBlocksName),
       getCalloutReactSlashMenuItems(editor, t, basicBlocksName),
+      getGristWidgetReactSlashMenuItems(editor, t, fileBlocksName),
     );
 
     const index = combinedMenu.findIndex(

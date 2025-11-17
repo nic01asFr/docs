@@ -34,8 +34,10 @@ import { randomColor } from '../utils';
 import { BlockNoteSuggestionMenu } from './BlockNoteSuggestionMenu';
 import { BlockNoteToolbar } from './BlockNoteToolBar/BlockNoteToolbar';
 import {
+  APITokenBlock,
   AccessibleImageBlock,
   CalloutBlock,
+  GristWidgetBlock,
   PdfBlock,
   UploadLoaderBlock,
 } from './custom-blocks';
@@ -52,8 +54,10 @@ const baseBlockNoteSchema = withPageBreak(
   BlockNoteSchema.create({
     blockSpecs: {
       ...defaultBlockSpecs,
+      'api-token': APITokenBlock(),
       callout: CalloutBlock(),
       codeBlock: createCodeBlockSpec(codeBlockOptions),
+      'grist-widget': GristWidgetBlock(),
       image: AccessibleImageBlock(),
       pdf: PdfBlock(),
       uploadLoader: UploadLoaderBlock(),
