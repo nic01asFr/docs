@@ -109,27 +109,30 @@ const PdfBlockComponent = ({
   );
 };
 
-export const PdfBlock = createReactBlockSpec(
-  {
-    type: 'pdf',
-    content: 'none',
-    propSchema: {
-      backgroundColor: { default: 'default' as const },
-      caption: { default: '' as const },
-      name: { default: '' as const },
-      previewWidth: { default: undefined, type: 'number' },
-      showPreview: { default: true },
-      textAlignment: { default: 'left' as const },
-      url: { default: '' as const },
+const createPdfBlock = () =>
+  createReactBlockSpec(
+    {
+      type: 'pdf',
+      content: 'none',
+      propSchema: {
+        backgroundColor: { default: 'default' as const },
+        caption: { default: '' as const },
+        name: { default: '' as const },
+        previewWidth: { default: undefined, type: 'number' },
+        showPreview: { default: true },
+        textAlignment: { default: 'left' as const },
+        url: { default: '' as const },
+      },
     },
-  },
-  {
-    meta: {
-      fileBlockAccept: ['application/pdf'],
+    {
+      meta: {
+        fileBlockAccept: ['application/pdf'],
+      },
+      render: (props) => <PdfBlockComponent {...props} />,
     },
-    render: (props) => <PdfBlockComponent {...props} />,
-  },
-);
+  );
+
+export const PdfBlock = createPdfBlock();
 
 export const getPdfReactSlashMenuItems = (
   editor: DocsBlockNoteEditor,

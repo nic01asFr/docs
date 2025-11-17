@@ -122,25 +122,28 @@ const UploadLoaderBlockComponent = ({
   );
 };
 
-export const UploadLoaderBlock = createReactBlockSpec(
-  {
-    type: 'uploadLoader',
-    propSchema: {
-      information: { default: '' },
-      type: {
-        default: 'loading',
-        values: ['loading', 'warning'],
+const createUploadLoaderBlock = () =>
+  createReactBlockSpec(
+    {
+      type: 'uploadLoader',
+      propSchema: {
+        information: { default: '' },
+        type: {
+          default: 'loading',
+          values: ['loading', 'warning'],
+        },
+        blockUploadName: { default: '' },
+        blockUploadShowPreview: { default: true },
+        blockUploadType: {
+          default: '',
+        },
+        blockUploadUrl: { default: '' },
       },
-      blockUploadName: { default: '' },
-      blockUploadShowPreview: { default: true },
-      blockUploadType: {
-        default: '',
-      },
-      blockUploadUrl: { default: '' },
+      content: 'none',
     },
-    content: 'none',
-  },
-  {
-    render: (props) => <UploadLoaderBlockComponent {...props} />,
-  },
-);
+    {
+      render: (props) => <UploadLoaderBlockComponent {...props} />,
+    },
+  );
+
+export const UploadLoaderBlock = createUploadLoaderBlock();

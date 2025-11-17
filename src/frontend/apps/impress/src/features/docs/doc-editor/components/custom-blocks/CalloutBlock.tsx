@@ -130,22 +130,29 @@ const CalloutComponent = ({
   );
 };
 
-export const CalloutBlock = createReactBlockSpec(
-  {
-    type: 'callout',
-    propSchema: {
-      textAlignment: defaultProps.textAlignment,
-      backgroundColor: { default: 'default' as const },
-      emoji: { default: '💡' },
+const createCalloutBlock = () =>
+  createReactBlockSpec(
+    {
+      type: 'callout',
+      propSchema: {
+        textAlignment: defaultProps.textAlignment,
+        backgroundColor: { default: 'default' as const },
+        emoji: { default: '💡' },
+      },
+      content: 'inline',
     },
-    content: 'inline',
-  },
-  {
-    render: ({ block, editor, contentRef }) => (
-      <CalloutComponent block={block} editor={editor} contentRef={contentRef} />
-    ),
-  },
-);
+    {
+      render: ({ block, editor, contentRef }) => (
+        <CalloutComponent
+          block={block}
+          editor={editor}
+          contentRef={contentRef}
+        />
+      ),
+    },
+  );
+
+export const CalloutBlock = createCalloutBlock();
 
 export const getCalloutReactSlashMenuItems = (
   editor: DocsBlockNoteEditor,
