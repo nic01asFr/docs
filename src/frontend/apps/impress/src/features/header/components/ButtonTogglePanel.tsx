@@ -13,14 +13,8 @@ export const ButtonTogglePanel = () => {
       size="medium"
       onClick={() => togglePanel()}
       aria-label={t('Open the header menu')}
-      color="tertiary-text"
-      icon={
-        <Icon
-          $variation="800"
-          $theme="primary"
-          iconName={isPanelOpen ? 'close' : 'menu'}
-        />
-      }
+      color="primary"
+      icon={<Icon $variation="000" iconName={isPanelOpen ? 'close' : 'menu'} />}
       className="--docs--button-toggle-panel"
     />
   );

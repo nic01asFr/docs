@@ -4,8 +4,8 @@ name = "impress"
 python_path = "/app"
 
 # Run
-graceful_timeout = 90
-timeout = 90
+graceful_timeout = 300
+timeout = 300
 workers = 3
 
 # Logging
