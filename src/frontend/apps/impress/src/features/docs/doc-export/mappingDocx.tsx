@@ -1,5 +1,5 @@
 import { docxDefaultSchemaMappings } from '@blocknote/xl-docx-exporter';
-import { TextRun } from 'docx';
+import { Paragraph, TextRun } from 'docx';
 
 import {
   blockMappingCalloutDocx,
@@ -14,7 +14,25 @@ export const docxDocsSchemaMappings: DocsExporterDocx['mappings'] = {
   ...docxDefaultSchemaMappings,
   blockMapping: {
     ...docxDefaultSchemaMappings.blockMapping,
+    'api-token': () =>
+      new Paragraph({
+        children: [
+          new TextRun({
+            text: '[API Token - Not exported for security]',
+            italics: true,
+          }),
+        ],
+      }),
     callout: blockMappingCalloutDocx,
+    'grist-widget': () =>
+      new Paragraph({
+        children: [
+          new TextRun({
+            text: '[Grist Widget - Interactive content not available in export]',
+            italics: true,
+          }),
+        ],
+      }),
     // We're reusing the file block mapping for PDF blocks; both share the same
     // implementation signature, so we can reuse the handler directly.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -16,7 +16,17 @@ export const pdfDocsSchemaMappings: DocsExporterPDF['mappings'] = {
   ...pdfDefaultSchemaMappings,
   blockMapping: {
     ...pdfDefaultSchemaMappings.blockMapping,
+    'api-token': () => (
+      <span style={{ fontStyle: 'italic' }}>
+        [API Token - Not exported for security]
+      </span>
+    ),
     callout: blockMappingCalloutPDF,
+    'grist-widget': () => (
+      <span style={{ fontStyle: 'italic' }}>
+        [Grist Widget - Interactive content not available in export]
+      </span>
+    ),
     heading: blockMappingHeadingPDF,
     image: blockMappingImagePDF,
     paragraph: blockMappingParagraphPDF,
