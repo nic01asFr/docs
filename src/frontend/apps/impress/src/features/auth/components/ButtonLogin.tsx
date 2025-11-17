@@ -1,19 +1,18 @@
 import { Button } from '@openfun/cunningham-react';
-import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { css } from 'styled-components';
 
-import { Box, BoxButton } from '@/components';
-import { useCunninghamTheme } from '@/cunningham';
+import { BoxButton } from '@/components';
 
 import ProConnectImg from '../assets/button-proconnect.svg';
 import { useAuth } from '../hooks';
-import { gotoLogin, gotoLogout } from '../utils';
+import { gotoLogin } from '../utils';
+
+import { UserMenu } from './UserMenu';
 
 export const ButtonLogin = () => {
   const { t } = useTranslation();
   const { authenticated } = useAuth();
-  const { colorsTokens } = useCunninghamTheme();
 
   if (!authenticated) {
     return (
@@ -28,37 +27,7 @@ export const ButtonLogin = () => {
     );
   }
 
-  return (
-    <Box
-      $direction="row"
-      $gap="0.5rem"
-      $css={css`
-        .--docs--button-logout:focus-visible,
-        .--docs--button-profile:focus-visible {
-          box-shadow: 0 0 0 2px ${colorsTokens['primary-400']} !important;
-          border-radius: 4px;
-        }
-      `}
-    >
-      <Link href="/profile">
-        <Button
-          color="secondary"
-          aria-label={t('Profile')}
-          className="--docs--button-profile"
-        >
-          {t('Profile')}
-        </Button>
-      </Link>
-      <Button
-        onClick={gotoLogout}
-        color="primary-text"
-        aria-label={t('Logout')}
-        className="--docs--button-logout"
-      >
-        {t('Logout')}
-      </Button>
-    </Box>
-  );
+  return <UserMenu />;
 };
 
 export const ProConnectButton = () => {
